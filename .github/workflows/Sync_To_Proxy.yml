@@ -1,0 +1,56 @@
+# Rule_Generate 运行成功后，把三个规则产物同步到 proxy 仓库的 rule/ 文件夹
+# 放到 rule 仓库 .github/workflows/ 下，文件名 Sync_To_Proxy.yml
+# 前提：rule 仓库 Settings → Secrets → Actions 里有 GH_TOKEN（classic token，repo 权限）
+
+name: Sync_To_Proxy
+
+on:
+  workflow_run:
+    workflows: ["Rule_Generate"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-to-proxy
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout rule 仓库
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout proxy 仓库
+        uses: actions/checkout@v4
+        with:
+          repository: gqzh568/proxy
+          token: ${{ secrets.GH_TOKEN }}
+          path: proxy-repo
+
+      - name: 复制三个规则产物到 proxy/rule，不留历史替换旧的
+        run: |
+          mkdir -p proxy-repo/rule
+          cp rule/China-rule/China-rule.list proxy-repo/rule/
+          cp rule/Proxy-rule/Proxy-rule.list proxy-repo/rule/
+          cp rule/Reject-rule/Reject-rule.list proxy-repo/rule/
+          cd proxy-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- rule/China-rule.list rule/Proxy-rule.list rule/Reject-rule.list && [ -f rule/China-rule.list ] && git ls-files --error-unmatch rule/China-rule.list >/dev/null 2>&1; then
+            echo "规则没有变化，不提交"
+            exit 0
+          fi
+          # 不留历史：整个仓库压成一个提交强推 main，文件都在，仓库大小恒定
+          git checkout --orphan _sync_tmp
+          git add -A
+          git commit -m "sync rule lists from rule repo"
+          git branch -D main
+          git branch -m main
+          git push --force origin main
