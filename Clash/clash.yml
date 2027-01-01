@@ -28,7 +28,7 @@ dns:
 proxy-providers:
   airport:
     type: http
-    url: "https://cf.ydimfk.de5.net/sub?token=ddc3af19ec0fcd13844f8e818533e7d0&b64"
+    url: "https://你的机场订阅链接"
     interval: 3600
     path: ./providers/airport.yaml
     health-check:
@@ -110,13 +110,6 @@ rule-providers:
     url: https://cdn.jsdelivr.net/gh/gqzh568/rule@main/rule/Proxy-rule/Proxy-rule2.list
     path: ./rules/proxy.yaml
     interval: 86400
-  china:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://cdn.jsdelivr.net/gh/gqzh568/rule@main/rule/China-rule/China-rule2.list
-    path: ./rules/china.yaml
-    interval: 86400
 
 rules:
   - DOMAIN-SUFFIX,x.com,节点选择
@@ -139,6 +132,5 @@ rules:
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - DOMAIN-SUFFIX,local,DIRECT
   - DOMAIN-SUFFIX,cn,DIRECT
-  - RULE-SET,china,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,DIRECT
