@@ -28,7 +28,7 @@ dns:
 proxy-providers:
   airport:
     type: http
-    url: "https://cf.ydimfk.de5.net/sub?token=ddc3af19ec0fcd13844f8e818533e7d0"
+    url: "https://cf.ydimfk.de5.net/sub?token=ddc3af19ec0fcd13844f8e818533e7d0&b64"
     interval: 3600
     path: ./providers/airport.yaml
     health-check:
@@ -39,13 +39,13 @@ proxy-providers:
 proxy-groups:
   - name: 节点选择
     type: select
-    proxies: [自动选择, 香港自动, 台湾自动, 日本自动, 韩国自动, 新加坡自动, 美国自动, DIRECT]
-  - name: 自动选择
-    type: url-test
+    proxies: [手动选择, 自动选择, DIRECT]
+  - name: 手动选择
+    type: select
     use: [airport]
-    url: http://www.gstatic.com/generate_204
-    interval: 60
-    tolerance: 50
+  - name: 自动选择
+    type: select
+    proxies: [香港自动, 台湾自动, 日本自动, 韩国自动, 新加坡自动, 美国自动]
   - name: 香港自动
     type: url-test
     use: [airport]
@@ -100,21 +100,21 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    url: https://cdn.jsdelivr.net/gh/gqzh568/proxy@main/rule/Reject-rule2.list
+    url: https://cdn.jsdelivr.net/gh/gqzh568/rule@main/rule/Reject-rule/Reject-rule2.list
     path: ./rules/reject.yaml
     interval: 86400
   proxy:
     type: http
     behavior: classical
     format: yaml
-    url: https://cdn.jsdelivr.net/gh/gqzh568/proxy@main/rule/Proxy-rule2.list
+    url: https://cdn.jsdelivr.net/gh/gqzh568/rule@main/rule/Proxy-rule/Proxy-rule2.list
     path: ./rules/proxy.yaml
     interval: 86400
   china:
     type: http
     behavior: classical
     format: yaml
-    url: https://cdn.jsdelivr.net/gh/gqzh568/proxy@main/rule/China-rule2.list
+    url: https://cdn.jsdelivr.net/gh/gqzh568/rule@main/rule/China-rule/China-rule2.list
     path: ./rules/china.yaml
     interval: 86400
 
