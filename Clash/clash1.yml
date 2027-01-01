@@ -33,7 +33,7 @@ dns:
 
 proxy-providers:
   airport:
-    type: http
+    type: https
     url: "https://cf.ydimfk.de5.net/sub?token=ddc3af19ec0fcd13844f8e818533e7d0&b64"
     interval: 3600
     path: ./providers/airport.yaml
