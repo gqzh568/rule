@@ -19,21 +19,17 @@ dns:
     - "*.lan"
     - "*.local"
     - "+.cn"
-    - "geosite:cn"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - 223.5.5.5
     - 119.29.29.29
-  fallback:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
 
 proxy-providers:
   airport:
     type: http
-    url: "https://cf.ydimfk.de5.net/sub?token=ddc3af19ec0fcd13844f8e818533e7d0&b64"
+    url: "https://你的机场订阅链接"
     interval: 3600
     path: ./providers/airport.yaml
     health-check:
