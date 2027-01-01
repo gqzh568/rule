@@ -40,6 +40,9 @@ jobs:
       - name: "合并规则并生成状态报告"
         run: python rule/Script/Merge_File.py
 
+      - name: "转换 Clash 格式规则（*2.list）"
+        run: python rule/Script/Convert_Rule.py
+
       - name: Commit and push
         if: github.event_name != 'pull_request'
         run: |

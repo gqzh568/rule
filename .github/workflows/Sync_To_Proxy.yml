@@ -40,10 +40,13 @@ jobs:
           cp rule/China-rule/China-rule.list proxy-repo/rule/
           cp rule/Proxy-rule/Proxy-rule.list proxy-repo/rule/
           cp rule/Reject-rule/Reject-rule.list proxy-repo/rule/
+          cp rule/China-rule/China-rule2.list proxy-repo/rule/
+          cp rule/Proxy-rule/Proxy-rule2.list proxy-repo/rule/
+          cp rule/Reject-rule/Reject-rule2.list proxy-repo/rule/
           cd proxy-repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- rule/China-rule.list rule/Proxy-rule.list rule/Reject-rule.list && [ -f rule/China-rule.list ] && git ls-files --error-unmatch rule/China-rule.list >/dev/null 2>&1; then
+          if git diff --quiet -- rule/China-rule.list rule/Proxy-rule.list rule/Reject-rule.list rule/China-rule2.list rule/Proxy-rule2.list rule/Reject-rule2.list && [ -f rule/China-rule.list ] && git ls-files --error-unmatch rule/China-rule.list >/dev/null 2>&1; then
             echo "规则没有变化，不提交"
             exit 0
           fi
